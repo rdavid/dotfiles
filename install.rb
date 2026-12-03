@@ -135,11 +135,11 @@ module MacOS
   def self.pkgs(mod)
     (
       mod.pkgs << %w[
-        aerial appcleaner coreutils disk-inventory-x dropbox docker feh firefox
-        gpg-suite hadolint ilya-birman-typography-layout iterm2 google-chrome
-        keepassxc keepingyouawake launchbar librsync linearmouse lolcat
-        meetingbar microsoft-remote-desktop mpv nmap nvalt plex plexamp podman
-        poppler pygments spectacle spotify sublime-text telegram tmuxp
+        aerial appcleaner claude-code coreutils disk-inventory-x dropbox docker
+        feh firefox gpg-suite hadolint ilya-birman-typography-layout iterm2
+        google-chrome keepassxc keepingyouawake launchbar librsync linearmouse
+        lolcat meetingbar microsoft-remote-desktop mpv nmap nvalt plex plexamp
+        podman poppler pygments spectacle spotify sublime-text telegram tmuxp
         typos-cli vanilla virtualbox visual-studio-code watch whatsapp
         wifi-explorer xquartz
       ]
