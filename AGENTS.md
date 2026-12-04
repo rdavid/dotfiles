@@ -18,7 +18,6 @@ Python utilities, and the third-party `z.sh`.
 Per-tool configuration sits in `i3/`, `kitty/`, `mc/`, `terminator/`,
 `tmux/`, `vifm/`, and `vim/`.
 `pic/` holds the desktop wallpaper that `i3/config` sets.
-CI lives in `.github/workflows/`.
 Targets live in `*.do` files, which `redo` executes directly.
 Treat `.redo/` as build metadata for the `redo` workflow, not hand-edited
 source.
@@ -27,8 +26,8 @@ the gitignored `bin/`.
 Never commit that data anywhere else.
 Update `BASE_APP_VERSION` and the `SPDX-FileCopyrightText` year only
 alongside a substantive change.
-`conform` enforces the commit header per `.conform.yaml`: lowercase, in the
-imperative mood, and spellchecked against US English.
+`conform` also requires a lowercase commit header spellchecked against US
+English.
 
 ## Build
 
@@ -48,8 +47,8 @@ This project uses `redo` (or `goredo`) as the task runner.
 
 ## Style
 
-Keep Bash-specific features out unless the file is Bash- or zsh-only, such
-as `bashrc` or `zshrc`.
+Allow Bash and zsh features only in Bash- or zsh-only files, such as
+`bashrc` or `zshrc`.
 The repository is REUSE 3.3 compliant.
 Start the copyright range of a new file at its first-commit year.
 Annotate files that cannot carry headers in `REUSE.toml`: own files as
@@ -57,9 +56,8 @@ Annotate files that cannot carry headers in `REUSE.toml`: own files as
 findable upstream license as `LicenseRef-unknown`, and `vol` as
 `LicenseRef-proprietary`.
 Add the matching text under `LICENSES/` for any new license identifier.
-`zizmor` enforces the workflow conventions with the policy in
-`.github/zizmor.yml`.
-Pin actions to release tags rather than commit hashes.
+Pin actions to release tags rather than commit hashes, as
+`.github/zizmor.yml` enforces.
 Set `persist-credentials: false` on every checkout.
 Keep permissions at `contents: read` unless a step needs more.
 Set `timeout-minutes` on every job.
