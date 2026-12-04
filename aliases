@@ -29,17 +29,17 @@ else
 	# not apply in the same parsing unit:
 	#  shellcheck disable=SC2263
 	if ls --color >/dev/null 2>&1; then
-		colorflag=--color
+		COLORFLAG=--color
 	else
-		colorflag=-G
+		COLORFLAG=-G
 	fi
 
 	# The l alias builds on ls, so ls must be defined first. The flag expands
 	# when defined:
 	#  shellcheck disable=SC2139
-	alias ls="ls $colorflag"
-	alias l='ls -lFh'
-	unset colorflag
+	alias ls="ls $COLORFLAG"
+	alias l='ls -Fhl'
+	unset COLORFLAG
 fi
 
 # Lists all files, including hidden ones.
@@ -55,10 +55,10 @@ alias grep='grep --color=auto'
 
 # Provides short names for common commands. The ipe alias prints the public
 # IP address.
-alias h=history
-alias untar='tar -zxvf'
-alias ipe='curl ipinfo.io/ip'
 alias c=clear
+alias h=history
+alias ipe='curl ipinfo.io/ip'
+alias untar='tar -vxzf'
 
 # Reloads the tmux configuration. The path expands when defined:
 #  shellcheck disable=SC2139
@@ -66,7 +66,7 @@ alias src-tmux="tmux source-file $HOME/.tmux.conf"
 
 # Reloads the zsh configuration. The path expands when defined:
 #  shellcheck disable=SC2139
-alias src="source $HOME/.zshrc"
+alias src=". $HOME/.zshrc"
 
 # Makes rsync resumable, compressed, and verbose, with overall progress.
 alias rsync='\
@@ -83,7 +83,7 @@ rsync \
 '
 
 # Runs cmatrix with async scrolling, bold blue characters, and a slower delay.
-alias cmatrix='cmatrix -a -b -u 6 -C blue'
+alias cmatrix='cmatrix -a -b -C blue -u 6'
 
 # Updates Homebrew, upgrades formulae and casks, including self-updating
 # ones, removes orphaned dependencies, then clears the whole cache. Runs
