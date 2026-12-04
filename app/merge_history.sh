@@ -8,9 +8,9 @@
 # result, then restores the line breaks. The marker is computed once, so
 # both awk passes agree on it even across a second boundary. See:
 #  https://david-kerwick.github.io/2017-01-04-combining-zsh-history-files/
-mrk="WILL_NOT_APPEAR$(date +%s)"
-readonly mrk
-awk -v mrk="$mrk" '{if (sub(/\\$/, mrk)) printf "%s", $0; else print $0}' \
+MRK="WILL_NOT_APPEAR$(date +%s)"
+readonly MRK
+awk -v mrk="$MRK" '{if (sub(/\\$/, mrk)) printf "%s", $0; else print $0}' \
 	"$@" |
 	LC_ALL=C sort -u |
-	awk -v mrk="$mrk" '{gsub(mrk, "\\\n"); print $0}'
+	awk -v mrk="$MRK" '{gsub(mrk, "\\\n"); print $0}'

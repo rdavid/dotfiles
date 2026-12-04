@@ -67,8 +67,12 @@ da() {
 	local cid
 	cmd_exists docker fzf || return $?
 	cid=$(
-		docker ps -a --format '{{.ID}}\t{{.Names}}\t{{.Status}}' |
-			fzf -1 -q "$1" |
+		docker ps \
+			--all \
+			--format '{{.ID}}\t{{.Names}}\t{{.Status}}' |
+			fzf \
+				--query "$1" \
+				--select-1 |
 			awk '{print $1}'
 	)
 	[ -n "$cid" ] || return 0
@@ -81,8 +85,10 @@ ds() {
 	local cid
 	cmd_exists docker fzf || return $?
 	cid=$(
-		docker ps --format '{{.ID}}\t{{.Names}}\t{{.Status}}' |
-			fzf -q "$1" |
+		docker ps \
+			--format '{{.ID}}\t{{.Names}}\t{{.Status}}' |
+			fzf \
+				--query "$1" |
 			awk '{print $1}'
 	)
 	[ -n "$cid" ] || return 0
@@ -101,17 +107,17 @@ fgit() {
 		fzf \
 			--ansi \
 			--bind=ctrl-s:toggle-sort \
-			--no-sort \
-			--reverse \
-			--tiebreak=index \
 			--bind "ctrl-m:execute:
 			(
 				grep -o '[a-f0-9]\{7\}' |
-				head -1 |
+				head -n 1 |
 				xargs -I % sh -c 'git show --color=always % | less -R'
 			) << FZF-EOF
 			{}
-FZF-EOF"
+FZF-EOF" \
+			--no-sort \
+			--reverse \
+			--tiebreak=index
 }
 
 # Kills processes selected with fzf, using the given signal or KILL by default.
@@ -120,9 +126,9 @@ fkill() {
 	local pid
 	cmd_exists fzf || return $?
 	if [ "$(id -u)" = 0 ]; then
-		pid=$(ps -ef | sed 1d | fzf -m | awk '{print $2}')
+		pid=$(ps -ef | sed 1d | fzf --multi | awk '{print $2}')
 	else
-		pid=$(ps -f -u "$(id -u)" | sed 1d | fzf -m | awk '{print $2}')
+		pid=$(ps -f -u "$(id -u)" | sed 1d | fzf --multi | awk '{print $2}')
 	fi
 	[ -n "$pid" ] || return 0
 	echo "$pid" | xargs kill -"${1:-9}"

@@ -20,14 +20,23 @@
   # Opens all files changed since master in Vim tabs. Runs fugitive's :Gdiff
   # in each tab and tells vim-gitgutter to show changes since master. Depends
   # on the files alias above.
-  reviewall = !vim -p $(git files) +\"tabdo Gdiff master\" +\"let g:gitgutter_diff_base = 'master'\"
+  reviewall = !vim -p $(git files) \
+    +\"tabdo Gdiff master\" \
+    +\"let g:gitgutter_diff_base = 'master'\"
 
   # Works like reviewall, but takes the file names as arguments instead of
   # opening all changed files. Example: git reviewone foo.js bar.js
-  reviewone = !vim -p +\"tabdo Gdiff master\" +\"let g:gitgutter_diff_base = 'master'\"
+  reviewone = !vim -p \
+    +\"tabdo Gdiff master\" \
+    +\"let g:gitgutter_diff_base = 'master'\"
 
   # Shows a compact, colored graph of the history.
-  lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+  lg = log \
+    --abbrev-commit \
+    --color \
+    --graph \
+    --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s \
+%Cgreen(%cr) %C(bold blue)<%an>%Creset'
 
 # Signs every commit.
 [commit]

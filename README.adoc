@@ -119,8 +119,8 @@ It skips the ones the OS lacks.
 
 == License
 
-{url-author}[David Rabkin] holds the copyright and releases `dotfiles` under the
-{url-license}[Zero-Clause BSD license].
+{url-author}[David Rabkin] holds the copyright and releases `dotfiles` under
+the {url-license}[Zero-Clause BSD license].
 
 ifdef::pages-build[]
 ++++

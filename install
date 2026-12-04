@@ -58,18 +58,18 @@ shellbase() {
 [ -r /usr/local/bin/base.sh ] && . /usr/local/bin/base.sh || shellbase "$@"
 
 # Defines the platform, the Ruby gems to install, and the packages to install.
-platform="$(uname)"
+PLATFORM="$(uname)"
 readonly \
-	gems='colorize english git i18n os pidfile' \
-	platform \
-	pkgs=ruby
+	GEMS='colorize english git i18n os pidfile' \
+	PLATFORM \
+	PKGS=ruby
 
 # Installs each missing package with the platform's package manager.
-for p in $pkgs; do
+for p in $PKGS; do
 	cmd_exists "$p" || {
-		if [ "$platform" = Linux ]; then
+		if [ "$PLATFORM" = Linux ]; then
 			if [ -f /etc/arch-release ]; then
-				sudo pacman --noconfirm -S "$p"
+				sudo pacman --noconfirm --sync "$p"
 			elif [ -f /etc/redhat-release ]; then
 				sudo dnf install --assumeyes "$p"
 			elif [ -f /etc/debian_version ]; then
@@ -77,11 +77,11 @@ for p in $pkgs; do
 			elif [ -f /etc/alpine-release ]; then
 				sudo apk add "$p"
 			fi
-		elif [ "$platform" = Darwin ]; then
+		elif [ "$PLATFORM" = Darwin ]; then
 			brew install "$p"
-		elif [ "$platform" = FreeBSD ]; then
+		elif [ "$PLATFORM" = FreeBSD ]; then
 			sudo pkg install --yes "$p" devel/ruby-gems
-		elif [ "$platform" = OpenBSD ]; then
+		elif [ "$PLATFORM" = OpenBSD ]; then
 			doas pkg_add "$p"
 		fi
 		log "$p" is installed.
@@ -89,8 +89,8 @@ for p in $pkgs; do
 done
 
 # Installs each missing Ruby gem.
-for g in $gems; do
-	gem list -ie "$g" >/dev/null 2>&1 || {
+for g in $GEMS; do
+	gem list --exact --installed "$g" >/dev/null 2>&1 || {
 		if [ -f /etc/arch-release ]; then
 			gem install "$g"
 		else
