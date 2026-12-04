@@ -99,7 +99,7 @@ class OS
       else
         cp "$SRC" "$HST"
       fi
-      curl -L https://sw.kovidgoyal.net/kitty/installer.sh |
+      curl --location https://sw.kovidgoyal.net/kitty/installer.sh |
         sh /dev/stdin installer=version-0.35.2
     )
   end
@@ -113,7 +113,7 @@ class OS
           ln -s ~/dotfiles/bin/$f ~/.fonts
         fi
       done
-      fc-cache -vf
+      fc-cache --force --verbose
     )
 
     (@pkgs << %w[
@@ -159,7 +159,7 @@ module MacOS
         echo 'Homebrew already installed.'
       else
         link='https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh'
-        /bin/bash -c "$(curl -fsSL $link)"
+        /bin/bash -c "$(curl --fail --location --show-error --silent $link)"
         export PATH=/opt/homebrew/bin:"$PATH"
       fi
       brew update && brew upgrade && brew upgrade --cask && brew cleanup
@@ -288,13 +288,13 @@ module Arch
   def self.prec(mod)
     mod.prec << %(
       if ! command -v yay >/dev/null 2>&1; then
-        sudo pacman -Sy --noconfirm base-devel
+        sudo pacman --noconfirm --refresh --sync base-devel
         git clone https://aur.archlinux.org/yay.git /tmp/yay
         cd /tmp/yay
-        makepkg -si --noconfirm
+        makepkg --install --noconfirm --syncdeps
         cd -
       fi
-      yay -Syauu --noconfirm
+      yay --aur --noconfirm --refresh --sync --sysupgrade --sysupgrade
     )
   end
 
@@ -302,8 +302,8 @@ module Arch
     pkgs(mod)
     prec(mod)
     mod.type << 'Arch'
-    mod.inst << 'yay -Sy --noconfirm %s'
-    mod.test << 'yay -Qs %s >/dev/null 2>&1'
+    mod.inst << 'yay --noconfirm --refresh --sync %s'
+    mod.test << 'yay --query --search %s >/dev/null 2>&1'
     mod.post << %(
       #sed -i 's/usr/share/usr/lib/g' ~/.i3/i3blocks.conf
     )
@@ -337,9 +337,9 @@ module Debian
 
   def self.prec(mod)
     mod.prec << %(
-      sudo apt-get -y update
-      sudo apt-get -y dist-upgrade
-      sudo apt -y autoremove
+      sudo apt-get --assume-yes update
+      sudo apt-get --assume-yes dist-upgrade
+      sudo apt --assume-yes autoremove
     )
   end
 
@@ -348,8 +348,8 @@ module Debian
     prec(mod)
     mod.sudo << 'sudo'
     mod.type << 'Debian'
-    mod.inst << 'sudo apt-get -y install %s'
-    mod.test << 'dpkg -l %s >/dev/null 2>&1'
+    mod.inst << 'sudo apt-get --assume-yes install %s'
+    mod.test << 'dpkg --list %s >/dev/null 2>&1'
   end
 end
 
@@ -388,10 +388,10 @@ module RedHat
   def self.rpmfusion(mod)
     mod.prec << %(
       if ! dnf list installed | grep rpmfusion-free >/dev/null; then
-        sudo dnf -y install \
-          https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
-        sudo dnf -y install \
-          https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+        sudo dnf --assumeyes install \
+          https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm --eval %fedora).noarch.rpm
+        sudo dnf --assumeyes install \
+          https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm --eval %fedora).noarch.rpm
       fi
     )
   end
@@ -399,11 +399,11 @@ module RedHat
   def self.repositories(mod)
     mod.prec << %(
       if ! dnf list installed | grep fedora-workstation-repositories >/dev/null; then
-        sudo dnf install -y fedora-workstation-repositories
+        sudo dnf --assumeyes install fedora-workstation-repositories
         sudo dnf config-manager --set-enabled google-chrome
       fi
       if ! dnf repolist enabled | grep sublime-text >/dev/null; then
-        sudo rpm -v --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg
+        sudo rpm --import --verbose https://download.sublimetext.com/sublimehq-rpm-pub.gpg
         sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
       fi
     )
@@ -412,10 +412,10 @@ module RedHat
   def self.lazy(mod)
     mod.prec << %(
       if ! dnf list installed | grep lazygit >/dev/null; then
-        dnf copr enable atim/lazygit -y
+        dnf --assumeyes copr enable atim/lazygit
       fi
       if ! dnf list installed | grep lazydocker >/dev/null; then
-        dnf copr enable atim/lazydocker -y
+        dnf --assumeyes copr enable atim/lazydocker
       fi
     )
   end
@@ -425,8 +425,8 @@ module RedHat
     repositories(mod)
     lazy(mod)
     mod.prec << %(
-      dnf -y check-update
-      sudo dnf -y upgrade --refresh
+      dnf --assumeyes check-update
+      sudo dnf --assumeyes upgrade --refresh
     )
   end
 
@@ -435,7 +435,7 @@ module RedHat
     prec(mod)
     mod.sudo << 'sudo'
     mod.type << 'RedHat'
-    mod.inst << 'sudo dnf -y install %s'
+    mod.inst << 'sudo dnf --assumeyes install %s'
     mod.test << 'dnf list installed | grep %s >/dev/null 2>&1'
   end
 end
@@ -478,7 +478,7 @@ module Alpine
     mod.sudo << 'sudo'
     mod.type << 'Alpine'
     mod.inst << 'sudo apk add %s'
-    mod.test << 'apk -e info %s >/dev/null 2>&1'
+    mod.test << 'apk info --installed %s >/dev/null 2>&1'
   end
 end
 
