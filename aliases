@@ -85,12 +85,14 @@ rsync \
 # Runs cmatrix with async scrolling, bold blue characters, and a slower delay.
 alias cmatrix='cmatrix -a -b -u 6 -C blue'
 
-# Updates Homebrew, upgrades formulae and casks, then removes old downloads.
+# Updates Homebrew, upgrades formulae and casks, including self-updating
+# ones, removes orphaned dependencies, then clears the whole cache. Runs
+# each step even when an earlier one fails.
 if cmd_exists brew; then
 	alias bu='
-brew update &&
-brew upgrade --yes &&
-brew upgrade --cask --greedy --yes &&
+brew update
+brew upgrade --greedy --yes
+brew autoremove
 brew cleanup --prune=all
 '
 fi
