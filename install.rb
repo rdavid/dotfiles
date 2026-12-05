@@ -92,7 +92,7 @@ class OS
         tar -xf - -C ~/dotfiles
       SRC="$HOME/dotfiles/bin/zsh_history"
       HST="$HOME/.zsh_history"
-      TMP='/tmp/merged.tmp'
+      TMP=/tmp/merged.tmp
       if [ -f "$HST" ]; then
         ~/dotfiles/app/merge_history.sh "$SRC" "$HST" > "$TMP"
         cp -f "$TMP" "$HST" && rm -f "$TMP"
@@ -109,7 +109,7 @@ class OS
     @prec << %(
       mkdir -p ~/.fonts
       for f in inconsolata-g.otf pragmatapro.ttf; do
-        if [[ ! -e ~/.fonts/$f ]]; then
+        if [ ! -e ~/.fonts/$f ]; then
           ln -s ~/dotfiles/bin/$f ~/.fonts
         fi
       done
@@ -150,12 +150,12 @@ module MacOS
   def self.prec(mod)
     mod.prec << %(
       for f in inconsolata-g.otf pragmatapro.ttf; do
-        if [[ ! -e ~/Library/Fonts/$f ]]; then
+        if [ ! -e ~/Library/Fonts/$f ]; then
           cp ~/dotfiles/bin/$f ~/Library/Fonts/
         fi
       done
       export HOMEBREW_CASK_OPTS="--appdir=/Applications"
-      if hash brew &> /dev/null; then
+      if command -v brew >/dev/null 2>&1; then
         echo 'Homebrew already installed.'
       else
         link='https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh'
@@ -304,9 +304,6 @@ module Arch
     mod.type << 'Arch'
     mod.inst << 'yay --noconfirm --refresh --sync %s'
     mod.test << 'yay --query --search %s >/dev/null 2>&1'
-    mod.post << %(
-      #sed -i 's/usr/share/usr/lib/g' ~/.i3/i3blocks.conf
-    )
   end
 end
 
@@ -561,7 +558,7 @@ class Installer
 
     sh = ENV.fetch('SHELL', nil)
     unless sh.eql? `which zsh`.strip
-      system('chsh -s $(which zsh)')
+      system('chsh -s $(command -v zsh)')
       rc = $CHILD_STATUS.exitstatus
       puts("Unable to switch #{sh} to zsh.") if rc.positive?
     end

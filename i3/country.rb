@@ -12,7 +12,7 @@ require 'json'
 require 'rubygems'
 
 # Runs curl silently with a 1-second timeout.
-str = `curl -s -m 1 ipinfo.io`
+str = `curl --max-time 1 --silent ipinfo.io`
 if !$CHILD_STATUS.success? || str.include?('timed out')
   print 'no'
   exit
