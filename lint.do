@@ -35,10 +35,11 @@ redo-ifchange \
 	./install.rb \
 	./README.adoc \
 	./REUSE.toml \
+	./tmux/plugins/tmuxp/*.yaml \
 	./xinitrc \
 	./zshrc
 readonly \
-	BASE_APP_VERSION=0.9.20261120 \
+	BASE_APP_VERSION=0.9.20261206 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 cmd_runif actionlint
@@ -100,8 +101,10 @@ cmd_runif typos
 cmd_runif vale sync
 cmd_runif vale ./README.adoc
 cmd_runif yamllint \
+	./.conform.yaml \
 	./.github/*.yml \
 	./.github/workflows/*.yml \
-	./.rubocop.yml
+	./.rubocop.yml \
+	./tmux/plugins/tmuxp/*.yaml
 cmd_runif zizmor --offline ./.github/
 printf OK

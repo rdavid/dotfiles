@@ -1,5 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks that the shell scripts follow the shfmt formatting.
 ---
 name: shfmt
 'on':
@@ -42,7 +44,7 @@ jobs:
           persist-credentials: false
       - uses: mfinelli/setup-shfmt@v4.0.1
       - run: |
-          shfmt -d \
+          shfmt --diff \
             aliases \
             all.do \
             app/lock \

@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks the links in the README, the Pages header, and AGENTS.md. Also runs
+# weekly, because external links break without any commit.
 ---
 name: lychee
 'on':

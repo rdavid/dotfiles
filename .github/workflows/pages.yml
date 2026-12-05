@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Builds README.adoc into an HTML page with Asciidoctor and publishes it to
+# GitHub Pages. Only the deploy job gets the Pages write permissions.
 ---
 name: pages
 'on':

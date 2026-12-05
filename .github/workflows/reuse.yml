@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks that every file carries copyright and license information, as
+# REUSE 3.3 requires.
 ---
 name: reuse
 'on':

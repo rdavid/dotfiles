@@ -1,13 +1,17 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Lints the YAML files in strict mode, so warnings fail the job too.
 ---
 name: yamllint
 'on':
   pull_request:
     paths: &paths
+      - .conform.yaml
       - .github/*.yml
       - .github/workflows/*.yml
       - .rubocop.yml
+      - tmux/plugins/tmuxp/*.yaml
   push:
     branches: [master]
     paths: *paths
@@ -31,7 +35,9 @@ jobs:
       - uses: ibiqlik/action-yamllint@v3.1.1
         with:
           file_or_dir: >
+            ./.conform.yaml
             ./.github/*.yml
             ./.github/workflows/*.yml
             ./.rubocop.yml
+            ./tmux/plugins/tmuxp/*.yaml
           strict: true

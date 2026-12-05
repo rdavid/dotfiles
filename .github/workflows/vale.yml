@@ -1,5 +1,9 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks the README prose with Vale. Installs Asciidoctor, which Vale needs
+# to parse AsciiDoc. Reports findings as annotations, so the job needs only
+# read access.
 ---
 name: vale
 'on':
@@ -25,8 +29,7 @@ jobs:
   vale:
     permissions:
       contents: read
-      checks: write
-      pull-requests: write
+      pull-requests: read
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
