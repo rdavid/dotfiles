@@ -46,9 +46,9 @@ set splitright                  " Opens vertical splits on the right.
 
 " Toggles relative numbers in hybrid mode.
 augroup numbertoggle
-  autocmd!
-  autocmd BufEnter,FocusGained,InsertLeave,WinEnter * set nu rnu
-  autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * set nornu
+	autocmd!
+	autocmd BufEnter,FocusGained,InsertLeave,WinEnter * set nu rnu
+	autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * set nornu
 augroup END
 
 " Toggles line numbers with Ctrl-N.

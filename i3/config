@@ -129,22 +129,22 @@ bindsym Mod1+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcu
 
 # Resizes the window. The mouse works for that too.
 mode "resize" {
-  # Shrinks the width with left and grows it with right. Shrinks the height
-  # with up and grows it with down.
-  bindsym $left       resize shrink width 10 px or 10 ppt
-  bindsym $down       resize grow height 10 px or 10 ppt
-  bindsym $up         resize shrink height 10 px or 10 ppt
-  bindsym $right      resize grow width 10 px or 10 ppt
+	# Shrinks the width with left and grows it with right. Shrinks the height
+	# with up and grows it with down.
+	bindsym $left       resize shrink width 10 px or 10 ppt
+	bindsym $down       resize grow height 10 px or 10 ppt
+	bindsym $up         resize shrink height 10 px or 10 ppt
+	bindsym $right      resize grow width 10 px or 10 ppt
 
-  # Repeats the bindings for the arrow keys.
-  bindsym Left        resize shrink width 10 px or 10 ppt
-  bindsym Down        resize grow height 10 px or 10 ppt
-  bindsym Up          resize shrink height 10 px or 10 ppt
-  bindsym Right       resize grow width 10 px or 10 ppt
+	# Repeats the bindings for the arrow keys.
+	bindsym Left        resize shrink width 10 px or 10 ppt
+	bindsym Down        resize grow height 10 px or 10 ppt
+	bindsym Up          resize shrink height 10 px or 10 ppt
+	bindsym Right       resize grow width 10 px or 10 ppt
 
-  # Returns to the default mode with Enter or Escape.
-  bindsym Return mode "default"
-  bindsym Escape mode "default"
+	# Returns to the default mode with Enter or Escape.
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
 }
 
 bindsym Mod1+r mode "resize"
@@ -158,21 +158,21 @@ client.urgent               #dca3a3 #dca3a3 #DCDCCC #3f3f3f
 # Starts i3bar with the workspace bar and the system information that
 # i3blocks reports.
 bar {
-    colors {
-        background #3f3f3f
-        statusline #dcdccc
+	colors {
+		background #3f3f3f
+		statusline #dcdccc
 
-        focused_workspace  #93b3a3 #3f3f3f #93b3a3
-        active_workspace   #ffcfaf #3f3f3f #ffcfaf
-        inactive_workspace #636363 #3f3f3f #dcdccc
-        urgent_workspace   #dca3a3 #3f3f3f #dca3a3
-    }
+		focused_workspace  #93b3a3 #3f3f3f #93b3a3
+		active_workspace   #ffcfaf #3f3f3f #ffcfaf
+		inactive_workspace #636363 #3f3f3f #dcdccc
+		urgent_workspace   #dca3a3 #3f3f3f #dca3a3
+	}
 
-    # Places the bar at the top.
-    position top
+	# Places the bar at the top.
+	position top
 
-    # Reads the status line from the custom i3blocks.conf.
-    status_command i3blocks -c ~/.i3/i3blocks.conf
+	# Reads the status line from the custom i3blocks.conf.
+	status_command i3blocks -c ~/.i3/i3blocks.conf
 }
 
 # Locks the screen.
