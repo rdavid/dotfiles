@@ -79,7 +79,7 @@ cmd_runif shellcheck \
 	./install \
 	./xinitrc \
 	./zshrc
-cmd_runif shfmt -d \
+cmd_runif shfmt --diff \
 	./*.do \
 	./aliases \
 	./app/lock \

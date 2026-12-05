@@ -55,7 +55,7 @@ cd() {
 	cmd_exists fzf || return $?
 	while :; do
 		lsd=$(echo '..' && ls -p | grep '/$' | sed 's;/$;;')
-		dir="$(printf %s\\n "$lsd" | fzf --reverse --preview 'ls -p {}')"
+		dir="$(printf '%s\n' "$lsd" | fzf --preview 'ls -p {}' --reverse)"
 		[ -n "$dir" ] || return 0
 		builtin cd "$dir" >/dev/null 2>&1 || return
 	done
@@ -106,7 +106,7 @@ fgit() {
 		"$@" |
 		fzf \
 			--ansi \
-			--bind=ctrl-s:toggle-sort \
+			--bind ctrl-s:toggle-sort \
 			--bind "ctrl-m:execute:
 			(
 				grep -o '[a-f0-9]\{7\}' |
