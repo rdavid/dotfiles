@@ -2,29 +2,29 @@
 # SPDX-FileCopyrightText: 2017-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# i3 config file (v4)
+# Configures the i3 window manager with the version 4 config format.
 
-# Font for window titles. Will also be used by the bar unless a different font
-# is used in the bar {} block below.
+# Sets the font for window titles. The bar uses it too unless the bar {}
+# block below sets another.
 font pango: pragmatapro, FontAwesome 11
 
-# Use these keys for focus, movement, and resize directions when reaching for
-# the arrows is not convenient.
+# Defines the keys for focus, movement, and resize directions, so the hands
+# need not reach for the arrows.
 set $up l
 set $down k
 set $left j
 set $right semicolon
 
-# Use Mouse+Mod1 to drag floating windows to their wanted position.
+# Drags floating windows with Mouse+Mod1.
 floating_modifier Mod1
 
 # Starts a terminal.
 bindsym Mod1+Return exec kitty
 
-# Kills focused window.
+# Kills the focused window.
 bindsym Mod1+Shift+q kill
 
-# Starts dmenu: a program launcher.
+# Starts the dmenu program launcher.
 bindsym Mod1+d exec --no-startup-id i3-dmenu-desktop --dmenu="dmenu -fn 'pragmatapro-10'"
 
 # Changes focus.
@@ -39,7 +39,7 @@ bindsym Mod1+Down focus down
 bindsym Mod1+Up focus up
 bindsym Mod1+Right focus right
 
-# Moves focused window.
+# Moves the focused window.
 bindsym Mod1+Shift+$left move left
 bindsym Mod1+Shift+$down move down
 bindsym Mod1+Shift+$up move up
@@ -54,7 +54,7 @@ bindsym Mod1+Shift+Right move right
 # Splits in horizontal orientation.
 bindsym Mod1+h split h
 
-# Split in vertical orientation.
+# Splits in vertical orientation.
 bindsym Mod1+v split v
 
 # Enters fullscreen mode for the focused container.
@@ -65,20 +65,20 @@ bindsym Mod1+s layout stacking
 bindsym Mod1+w layout tabbed
 bindsym Mod1+e layout toggle split
 
-# Toggle tiling / floating.
+# Toggles between tiling and floating.
 bindsym Mod1+Shift+space floating toggle
 
-# Changes focus between tiling / floating windows.
+# Changes focus between tiling and floating windows.
 bindsym Mod1+space focus mode_toggle
 
-# Focus the parent container.
+# Focuses the parent container.
 bindsym Mod1+a focus parent
 
 # Moves the currently focused window to the scratchpad.
 bindsym Mod1+Shift+minus move scratchpad
 
-# Shows the next scratchpad window or hide the focused scratchpad window.
-# If there are multiple scratchpad windows, this command cycles through them.
+# Shows the next scratchpad window or hides the focused one. Cycles through
+# them when there are several.
 bindsym Mod1+minus scratchpad show
 
 # Names the workspaces.
@@ -93,7 +93,7 @@ set $tag8 "8:  "
 set $tag9 "9:  "
 set $tag0 "0:  "
 
-# Switches to workspace.
+# Switches to a workspace.
 bindsym Mod1+1 workspace $tag1
 bindsym Mod1+2 workspace $tag2
 bindsym Mod1+3 workspace $tag3
@@ -105,7 +105,7 @@ bindsym Mod1+8 workspace $tag8
 bindsym Mod1+9 workspace $tag9
 bindsym Mod1+0 workspace $tag0
 
-# Moves focused container to workspace.
+# Moves the focused container to a workspace.
 bindsym Mod1+Shift+1 move container to workspace $tag1
 bindsym Mod1+Shift+2 move container to workspace $tag2
 bindsym Mod1+Shift+3 move container to workspace $tag3
@@ -129,38 +129,34 @@ bindsym Mod1+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcu
 
 # Resizes the window. The mouse works for that too.
 mode "resize" {
-  # These bindings trigger as soon as the resize mode starts.
-
-  # Pressing left will shrink the window’s width.
-  # Pressing right will grow the window’s width.
-  # Pressing up will shrink the window’s height.
-  # Pressing down will grow the window’s height.
+  # Shrinks the width with left and grows it with right. Shrinks the height
+  # with up and grows it with down.
   bindsym $left       resize shrink width 10 px or 10 ppt
   bindsym $down       resize grow height 10 px or 10 ppt
   bindsym $up         resize shrink height 10 px or 10 ppt
   bindsym $right      resize grow width 10 px or 10 ppt
 
-  # Same bindings, but for the arrow keys.
+  # Repeats the bindings for the arrow keys.
   bindsym Left        resize shrink width 10 px or 10 ppt
   bindsym Down        resize grow height 10 px or 10 ppt
   bindsym Up          resize shrink height 10 px or 10 ppt
   bindsym Right       resize grow width 10 px or 10 ppt
 
-  # Back to normal: Enter or Escape.
+  # Returns to the default mode with Enter or Escape.
   bindsym Return mode "default"
   bindsym Escape mode "default"
 }
 
 bindsym Mod1+r mode "resize"
 
-# Zenburn colors.
+# Applies the Zenburn colors.
 client.focused              #515151 #515151 #303030 #ffcfaf
 client.focused_inactive     #3f3f3f #3F3F3F #7f9f7f #3f3f3f
 client.unfocused            #3f3f3f #3F3F3F #DCDCCC #3f3f3f
 client.urgent               #dca3a3 #dca3a3 #DCDCCC #3f3f3f
 
-# Starts i3bar to display a workspace bar (plus the system information i3status
-# finds out, if available).
+# Starts i3bar with the workspace bar and the system information that
+# i3blocks reports.
 bar {
     colors {
         background #3f3f3f
@@ -172,27 +168,28 @@ bar {
         urgent_workspace   #dca3a3 #3f3f3f #dca3a3
     }
 
-    # i3bar position.
+    # Places the bar at the top.
     position top
 
-    # Using custom i3status.conf.
+    # Reads the status line from the custom i3blocks.conf.
     status_command i3blocks -c ~/.i3/i3blocks.conf
 }
 
+# Locks the screen.
 bindsym Mod1+Shift+x exec ~/dotfiles/app/lock
 
-# IP network configuration GUI applet.
+# Starts the network configuration applet.
 exec --no-startup-id nm-applet
 
-# Bluetooth configuration GUI applet.
+# Starts the Bluetooth configuration applet.
 exec --no-startup-id blueman-applet
 
-# Screen background.
+# Sets the screen background.
 exec --no-startup-id feh --bg-fill ~/dotfiles/pic/bg.jpg
 
-# Screen locker.
+# Locks the screen after 15 idle minutes.
 exec --no-startup-id xautolock -time 15 -locker ~/dotfiles/app/lock
 
-# Language switcher.
+# Sets the US, Hebrew, and Russian layouts and switches them with Ctrl+Alt.
 exec "setxkbmap -layout 'us,il,ru'"
 exec "setxkbmap -option 'grp:ctrl_alt_toggle'"
