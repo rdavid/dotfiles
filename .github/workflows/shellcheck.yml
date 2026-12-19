@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Runs static analysis on the shell scripts. Skips the third-party z.sh.
+# Pins the ShellCheck release, so a new upstream version cannot break the
+# build without a commit.
 ---
 name: shellcheck
 'on':
@@ -61,3 +63,4 @@ jobs:
             zshrc
           ignore_paths: >-
             ./app/z.sh
+          version: v0.12.0

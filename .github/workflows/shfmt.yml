@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Checks that the shell scripts follow the shfmt formatting.
+# Checks that the shell scripts follow the shfmt formatting. Pins the shfmt
+# release, so a new upstream version cannot break the build without a commit.
 ---
 name: shfmt
 'on':
@@ -43,6 +44,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: mfinelli/setup-shfmt@v4.0.1
+        with:
+          shfmt-version: 3.15.0
       - run: |
           shfmt --diff \
             aliases \
