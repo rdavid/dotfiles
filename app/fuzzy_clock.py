@@ -43,10 +43,12 @@ MINUTES = {
 
 
 def _hour_word(hour):
+  """Returns the word for the hour on a 12-hour clock."""
   return HOURS[hour - MIDDAY if hour > MIDDAY else hour]
 
 
 def _minute_word(minutes):
+  """Returns the phrase for the minutes rounded down to the resolution."""
   nearest = minutes - minutes % RESOLUTION
   if nearest not in MINUTES:
     raise ValueError(f"Unable to convert {minutes} to a word.")
@@ -54,6 +56,7 @@ def _minute_word(minutes):
 
 
 def _next_hour(hour):
+  """Returns the following hour, wrapping from 23 to 0."""
   return 0 if hour == 23 else hour + 1
 
 
