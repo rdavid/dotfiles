@@ -6,13 +6,13 @@ SPDX-License-Identifier: 0BSD
 <style>
 :root {
   --bg: #3f3f3f;
-  --bg-panel: #2b2b2b;
+  --bg-panel: #383838;
   --fg: #dcdccc;
   --fg-muted: #7f9f7f;
   --accent-yellow: #f0dfaf;
   --accent-orange: #dfaf8f;
   --accent-cyan: #8cd0d3;
-  --border: #4f4f4f;
+  --border: #474747;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 body {
@@ -76,6 +76,25 @@ code {
   background: var(--bg-panel) !important;
   color: var(--accent-cyan) !important;
   border: 1px solid var(--border);
+}
+table.tableblock,
+table.tableblock thead,
+table.tableblock tfoot,
+table.tableblock tr.even,
+table.tableblock tr.alt,
+table.tableblock tr:nth-of-type(even) {
+  background: var(--bg-panel) !important;
+}
+table.tableblock,
+table.tableblock th,
+table.tableblock td {
+  border-color: var(--border) !important;
+}
+table.tableblock th,
+table.tableblock td,
+table.tableblock th p,
+table.tableblock td p {
+  color: var(--fg) !important;
 }
 #content #toc {
   display: flex;
