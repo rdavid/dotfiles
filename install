@@ -39,7 +39,11 @@ shellbase() {
 			--location \
 			--silent \
 			$src |
-			tar --extract --gzip --to-stdout shellbase-$rel/lib/base.sh
+			tar \
+				--extract \
+				--gzip \
+				--to-stdout \
+				shellbase-$rel/lib/base.sh
 	)" || {
 		err=$?
 		printf >&2 'Unable to load shellbase.\n'
@@ -69,7 +73,10 @@ for p in $PKGS; do
 	cmd_exists "$p" || {
 		if [ "$PLATFORM" = Linux ]; then
 			if [ -f /etc/arch-release ]; then
-				sudo pacman --noconfirm --sync "$p"
+				sudo pacman \
+					--noconfirm \
+					--sync \
+					"$p"
 			elif [ -f /etc/redhat-release ]; then
 				sudo dnf install --assumeyes "$p"
 			elif [ -f /etc/debian_version ]; then
@@ -90,14 +97,17 @@ done
 
 # Installs each missing Ruby gem.
 for g in $GEMS; do
-	gem list --exact --installed "$g" >/dev/null 2>&1 || {
-		if [ -f /etc/arch-release ]; then
-			gem install "$g"
-		else
-			sudo gem install "$g"
-		fi
-		log "$g" is installed.
-	}
+	gem list \
+		--exact \
+		--installed \
+		"$g" >/dev/null 2>&1 || {
+			if [ -f /etc/arch-release ]; then
+				gem install "$g"
+			else
+				sudo gem install "$g"
+			fi
+			log "$g" is installed.
+		}
 done
 
 # Runs the Ruby installer script.
