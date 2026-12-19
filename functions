@@ -1,12 +1,11 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2019-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
 # Defines the interactive helper functions sourced by bashrc and zshrc.
 #
-# Local is undefined and shellbase is not followed:
-#  shellcheck disable=SC1091,SC3043
+# The file targets sh, local is undefined, and shellbase is not followed:
+#  shellcheck disable=SC1091,SC3043 shell=sh
 
 # Loads the shellbase library, which provides cmd_exists and other helpers.
 . base.sh || return

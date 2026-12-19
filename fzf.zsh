@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2019-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -7,8 +6,8 @@
 # stores in FZF_PATH. Stays silent when the detection failed, because zshrc
 # already reports it.
 #
-# The sourced files are not followed:
-#  shellcheck disable=SC1091
+# The file targets sh and the sourced files are not followed:
+#  shellcheck disable=SC1091 shell=sh
 
 # Stops when zshrc found no fzf directory.
 [ -d "$FZF_PATH" ] || return 0

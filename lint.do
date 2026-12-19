@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2024-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -12,8 +11,8 @@
 # the first would be silently skipped rather than checked. The zshrc file
 # stays out of the syntax loop because it uses zsh-only constructs.
 #
-# Variable appears unused and shellbase is not followed:
-#  shellcheck disable=SC1091,SC2034
+# Targets sh, a variable appears unused, and shellbase is not followed:
+#  shellcheck disable=SC1091,SC2034 shell=sh
 redo-ifchange \
 	./.conform.yaml \
 	./.github/*.yml \
@@ -39,7 +38,7 @@ redo-ifchange \
 	./xinitrc \
 	./zshrc
 readonly \
-	BASE_APP_VERSION=0.9.20261206 \
+	BASE_APP_VERSION=0.9.20261219 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 cmd_runif actionlint

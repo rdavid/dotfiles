@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2016-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -6,8 +5,8 @@
 # Configures interactive Bash sessions by loading the aliases and functions,
 # setting the environment, and enabling vi editing.
 #
-# The sourced files are not followed:
-#  shellcheck disable=SC1090,SC1091
+# The file targets sh and the sourced files are not followed:
+#  shellcheck disable=SC1090,SC1091 shell=sh
 . "$HOME/dotfiles/aliases"
 . "$HOME/dotfiles/functions"
 

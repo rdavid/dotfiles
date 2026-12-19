@@ -385,17 +385,20 @@ module RedHat
   def self.rpmfusion(mod)
     mod.prec << %(
       if ! dnf list installed | grep rpmfusion-free >/dev/null; then
+        url=https://download1.rpmfusion.org
+        ver=$(rpm --eval %fedora)
         sudo dnf --assumeyes install \
-          https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm --eval %fedora).noarch.rpm
+          "$url/free/fedora/rpmfusion-free-release-$ver.noarch.rpm"
         sudo dnf --assumeyes install \
-          https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm --eval %fedora).noarch.rpm
+          "$url/nonfree/fedora/rpmfusion-nonfree-release-$ver.noarch.rpm"
       fi
     )
   end
 
   def self.repositories(mod)
     mod.prec << %(
-      if ! dnf list installed | grep fedora-workstation-repositories >/dev/null; then
+      if ! dnf list installed |
+        grep fedora-workstation-repositories >/dev/null; then
         sudo dnf --assumeyes install fedora-workstation-repositories
         sudo dnf config-manager --set-enabled google-chrome
       fi

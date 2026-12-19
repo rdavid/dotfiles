@@ -1,8 +1,13 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2016-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
+# Configures interactive Zsh sessions with oh-my-zsh, the shared aliases and
+# functions, and tmux.
+#
+# ShellCheck lacks a zsh mode, so the file is checked as sh:
+#  shellcheck shell=sh
+
 # Sets the pager, editor, history, and other shell defaults.
 export \
 	BAT_PAGER=less \

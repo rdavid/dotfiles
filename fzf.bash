@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2019-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -7,8 +6,8 @@
 # fzf installer generates, which pins a single Homebrew prefix, with a version
 # that detects the installation. Uses the first known prefix that exists.
 #
-# The sourced files are not followed:
-#  shellcheck disable=SC1091
+# The file targets sh and the sourced files are not followed:
+#  shellcheck disable=SC1091 shell=sh
 for dir in \
 	/opt/homebrew/opt/fzf \
 	/usr/local/opt/fzf \
