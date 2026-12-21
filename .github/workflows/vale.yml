@@ -39,7 +39,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes asciidoctor
-      - uses: vale-cli/vale-action@v3.0.0
+      - uses: vale-cli/vale-action@v3.0.1
         with:
           version: 3.27.0
           fail_on_error: true
