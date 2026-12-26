@@ -68,6 +68,7 @@ GITSTATUS="$ZSH"/custom/plugins/gitstatus/gitstatus.prompt.zsh
 # tools take precedence.
 PATH="\
 $HOME/.cargo/bin:\
+$HOME/.deno/bin:\
 $HOME/.local/bin:\
 $HOME/bin:\
 /snap/bin:\
