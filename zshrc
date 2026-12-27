@@ -91,14 +91,14 @@ command -v gem >/dev/null 2>&1 && PATH=$(gem environment gemdir)/bin:$PATH
 command -v go >/dev/null 2>&1 && PATH=$PATH:$(go env GOPATH)/bin
 export PATH
 
-# Sources oh-my-zsh, z, the aliases, and the functions. The sourced files are
+# Sources oh-my-zsh, z, the functions, and the aliases. The sourced files are
 # not followed:
 #  shellcheck disable=SC1090
 for FLE in \
 	"$ZSH"/oh-my-zsh.sh \
 	"$HOME"/dotfiles/app/z.sh \
-	"$HOME"/dotfiles/aliases \
-	"$HOME"/dotfiles/functions; do
+	"$HOME"/dotfiles/functions \
+	"$HOME"/dotfiles/aliases; do
 	. "$FLE"
 done
 unset FLE

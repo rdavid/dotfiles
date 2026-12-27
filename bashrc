@@ -7,8 +7,8 @@
 #
 # The file targets sh and the sourced files are not followed:
 #  shellcheck disable=SC1090,SC1091 shell=sh
-. "$HOME/dotfiles/aliases"
 . "$HOME/dotfiles/functions"
+. "$HOME/dotfiles/aliases"
 
 # Sets the pager, editor, and history defaults.
 export EDITOR=vim \

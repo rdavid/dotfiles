@@ -7,22 +7,17 @@
 # The file targets sh:
 #  shellcheck shell=sh
 
-# Checks whether the given command exists.
-cmd_exists() {
-	command -v "$1" >/dev/null 2>&1
-}
-
 # Opens Vim for vi.
 alias vi=vim
 
 # Colors the ls output with the solarized-light theme.
-if cmd_exists vivid; then
+if cmd_exists -q vivid; then
 	LS_COLORS="$(vivid generate solarized-light)"
 	export LS_COLORS
 fi
 
 # Prefers eza over ls and groups directories first. Defines l on top of ls.
-if cmd_exists eza; then
+if cmd_exists -q eza; then
 	# The l alias builds on ls, so ls must be defined first. The alias
 	# applies to interactive shells only:
 	#  shellcheck disable=SC2262
@@ -50,7 +45,7 @@ fi
 alias la='l -a'
 
 # Prints files with plain bat output instead of cat.
-if cmd_exists bat; then
+if cmd_exists -q bat; then
 	alias cat='bat --style=plain'
 fi
 
@@ -93,12 +88,12 @@ alias cmatrix='cmatrix -a -b -C blue -u 6'
 alias bu=brewup
 
 # Uses bfs in place of find.
-if cmd_exists bfs; then
+if cmd_exists -q bfs; then
 	alias find=bfs
 fi
 
 # Points python at python3.
-if cmd_exists python3; then
+if cmd_exists -q python3; then
 	# The path expands when defined:
 	#  shellcheck disable=SC2139
 	alias python="$(command -v python3)"
