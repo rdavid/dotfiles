@@ -16,7 +16,7 @@ export \
 	EDITOR=vim \
 	HIST_STAMPS=%Y%m%d-%H:%M:%S \
 	HISTCONTROL=ignoredups \
-	HISTIGNORE=install:youtube-dl \
+	HISTIGNORE=install \
 	PAGER=most \
 	RUBYOPT=-W0 \
 	VISUAL=vim
@@ -52,17 +52,18 @@ plugins=(
 autoload zmv
 
 # Defines the path to the optional gitstatus prompt script.
-GITSTATUS="$ZSH"/custom/plugins/gitstatus/gitstatus.prompt.zsh
+GSP="$ZSH"/custom/plugins/gitstatus/gitstatus.prompt.zsh
 
 # Loads the gitstatus prompt when present. The script is not followed:
 #  shellcheck disable=SC1090
-[ -f "$GITSTATUS" ] && {
-	. "$GITSTATUS"
+[ -f "$GSP" ] && {
+	. "$GSP"
 
 	# Expressions do not expand in single quotes, which is intended:
 	#  shellcheck disable=SC2016
 	export RPROMPT='$GITSTATUS_PROMPT'
 }
+unset GSP
 
 # Builds the search path. The GNU grep directory comes before /usr/bin so its
 # tools take precedence.
@@ -93,13 +94,14 @@ export PATH
 # Sources oh-my-zsh, z, the aliases, and the functions. The sourced files are
 # not followed:
 #  shellcheck disable=SC1090
-for f in \
+for FLE in \
 	"$ZSH"/oh-my-zsh.sh \
 	"$HOME"/dotfiles/app/z.sh \
 	"$HOME"/dotfiles/aliases \
 	"$HOME"/dotfiles/functions; do
-	. "$f"
+	. "$FLE"
 done
+unset FLE
 
 # Applies the OS-specific display, locale, search path, and fzf location.
 case $(uname -a) in
@@ -178,10 +180,11 @@ if [ "$TERM" != screen ] &&
 	! tmux has-session -t main 2>/dev/null; then
 	tmuxp load ~/dotfiles/tmux/plugins/tmuxp/main.yaml
 else
-	MOTD=/etc/motd.tcl
-	if [ -f $MOTD ]; then
-		$MOTD
+	MTD=/etc/motd.tcl
+	if [ -f $MTD ]; then
+		$MTD
 	fi
+	unset MTD
 fi
 
 # Loads the fzf key bindings when present. The file is not followed:

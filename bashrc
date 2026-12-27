@@ -25,22 +25,22 @@ export GPG_TTY
 # Moves the Homebrew Ruby, MacPorts, and local directories ahead of the system
 # ones, so gem scripts such as rubocop run under Homebrew Ruby rather than the
 # macOS system Ruby. Then adds the gem directory unless it is already there.
-for d in \
+for DIR in \
 	/usr/local/bin \
 	/opt/local/bin \
 	/opt/homebrew/opt/ruby/bin \
 	/usr/local/opt/ruby/bin; do
-	[ -d "$d" ] || continue
-	PATH=$d$(printf ':%s:' "$PATH" | sed "s|:$d:|:|g; s|:$||")
+	[ -d "$DIR" ] || continue
+	PATH=$DIR$(printf ':%s:' "$PATH" | sed "s|:$DIR:|:|g; s|:$||")
 done
 command -v gem >/dev/null 2>&1 && {
-	d=$(gem environment gemdir)/bin
+	DIR=$(gem environment gemdir)/bin
 	case :$PATH: in
-	*:"$d":*) ;;
-	*) PATH=$d:$PATH ;;
+	*:"$DIR":*) ;;
+	*) PATH=$DIR:$PATH ;;
 	esac
 }
-unset d
+unset DIR
 
 # Enables vi editing on the command line.
 set -o vi

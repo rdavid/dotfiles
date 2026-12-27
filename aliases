@@ -33,17 +33,17 @@ else
 	# not apply in the same parsing unit:
 	#  shellcheck disable=SC2263
 	if ls --color >/dev/null 2>&1; then
-		COLORFLAG=--color
+		CLR=--color
 	else
-		COLORFLAG=-G
+		CLR=-G
 	fi
 
 	# The l alias builds on ls, so ls must be defined first. The flag expands
 	# when defined:
 	#  shellcheck disable=SC2139
-	alias ls="ls $COLORFLAG"
+	alias ls="ls $CLR"
 	alias l='ls -Fhl'
-	unset COLORFLAG
+	unset CLR
 fi
 
 # Lists all files, including hidden ones.
