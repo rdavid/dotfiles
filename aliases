@@ -89,17 +89,8 @@ rsync \
 # Runs cmatrix with async scrolling, bold blue characters, and a slower delay.
 alias cmatrix='cmatrix -a -b -C blue -u 6'
 
-# Updates Homebrew, upgrades formulae and casks, including self-updating
-# ones, removes orphaned dependencies, then clears the whole cache. Runs
-# each step even when an earlier one fails.
-if cmd_exists brew; then
-	alias bu='
-brew update
-brew upgrade --greedy --yes
-brew autoremove
-brew cleanup --prune=all
-'
-fi
+# Runs shellbase's brewup, which updates and cleans up Homebrew.
+alias bu=brewup
 
 # Uses bfs in place of find.
 if cmd_exists bfs; then
