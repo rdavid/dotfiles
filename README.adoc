@@ -30,7 +30,7 @@
 :url-yamllint: https://github.com/adrienverge/yamllint
 :url-zizmor: https://docs.zizmor.sh
 
-= Dotfiles
+= pass:[<img src=".github/pages/favicon.svg" alt="" width="28" align="absmiddle">] dotfiles
 
 // The width is set to 78 characters, and the height is 7 lines. An ASCII art
 // generator is used with the specific font Roman:
@@ -74,7 +74,7 @@ endif::[]
 `dotfiles` maintains a set of shell, editor, and desktop settings.
 One script adds the tools they need.
 ifndef::pages-build[]
-Dotfiles also has a {url-site}[website].
+`dotfiles` also has a {url-site}[website].
 endif::[]
 
 == Using
