@@ -2,22 +2,26 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Builds README.adoc into an HTML page with Asciidoctor and publishes it to
-# GitHub Pages. Only the deploy job gets the Pages write permissions.
+# GitHub Pages. Pull requests only build the page, so a broken README fails
+# before it lands. Only the deploy job gets the Pages write permissions, and
+# it runs only on master.
 ---
 name: pages
 'on':
-  push:
-    branches: [master]
-    paths:
+  pull_request:
+    paths: &paths
       - .github/pages/**
       - .github/workflows/pages.yml
       - README.adoc
+  push:
+    branches: [master]
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
     shell: sh
@@ -41,11 +45,14 @@ jobs:
             --attribute pages-build \
             --out-file _site/index.html \
             README.adoc
-      - uses: actions/configure-pages@v6.0.0
-      - uses: actions/upload-pages-artifact@v5.0.1
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     permissions:
       pages: write

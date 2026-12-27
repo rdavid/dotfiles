@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Audits the workflows for security issues such as template injection and
-# excessive permissions.
+# excessive permissions. The official action runs a pinned zizmor release and
+# prints findings to the log instead of uploading SARIF, so the job needs no
+# security-events permission.
 ---
 name: zizmor
 'on':
@@ -29,6 +31,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pipx run zizmor==1.32.0 .
+      - uses: zizmorcore/zizmor-action@v0.9.2
+        with:
+          advanced-security: false
+          version: 1.33.1
