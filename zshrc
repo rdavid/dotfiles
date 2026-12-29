@@ -47,7 +47,7 @@ export CDPATH=:~
 plugins=(
 	brew catimg colored-man-pages colorize common-aliases docker docker-compose
 	gem gh git git-extras git-flow golang history macos pip python rsync
-	ruby sudo tmux vi-mode web-search yarn z
+	ruby sudo tmux vi-mode web-search yarn
 )
 autoload zmv
 
