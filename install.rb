@@ -162,7 +162,10 @@ module MacOS
         /bin/bash -c "$(curl --fail --location --show-error --silent $link)"
         export PATH=/opt/homebrew/bin:"$PATH"
       fi
-      brew update && brew upgrade && brew upgrade --cask && brew cleanup
+      brew update
+      brew upgrade --greedy
+      brew autoremove
+      brew cleanup --prune=all
     )
   end
 
