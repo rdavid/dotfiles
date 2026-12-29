@@ -10,18 +10,16 @@ name: shellcheck
   pull_request:
     paths: &paths
       - .github/workflows/shellcheck.yml
+      - '*.do'
       - aliases
-      - all.do
       - app/lock
       - app/merge_history.sh
       - bash_profile
       - bashrc
-      - clean.do
       - functions
       - fzf.bash
       - fzf.zsh
       - install
-      - lint.do
       - xinitrc
       - zshrc
   push:
@@ -47,18 +45,16 @@ jobs:
       - uses: ludeeus/action-shellcheck@2.0.0
         with:
           additional_files: >-
+            *.do
             aliases
-            all.do
             app/lock
             app/merge_history.sh
             bash_profile
             bashrc
-            clean.do
             functions
             fzf.bash
             fzf.zsh
             install
-            lint.do
             xinitrc
             zshrc
           ignore_paths: >-

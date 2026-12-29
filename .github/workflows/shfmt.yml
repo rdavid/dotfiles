@@ -9,18 +9,16 @@ name: shfmt
   pull_request:
     paths: &paths
       - .github/workflows/shfmt.yml
+      - '*.do'
       - aliases
-      - all.do
       - app/lock
       - app/merge_history.sh
       - bash_profile
       - bashrc
-      - clean.do
       - functions
       - fzf.bash
       - fzf.zsh
       - install
-      - lint.do
       - xinitrc
       - zshrc
   push:
@@ -48,17 +46,15 @@ jobs:
           shfmt-version: 3.15.0
       - run: |
           shfmt --diff \
+            ./*.do \
             aliases \
-            all.do \
             app/lock \
             app/merge_history.sh \
             bash_profile \
             bashrc \
-            clean.do \
             functions \
             fzf.bash \
             fzf.zsh \
             install \
-            lint.do \
             xinitrc \
             zshrc
