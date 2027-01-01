@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025-2026 David Rabkin
+# SPDX-FileCopyrightText: 2025-2027 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
 # The release tarball is fetched and verified directly, rather than piping
@@ -9,7 +9,7 @@ name: actionlint
 'on':
   pull_request:
     paths: &paths
-      - .github/**
+      - .github/workflows/**
   push:
     branches: [master]
     paths: *paths
