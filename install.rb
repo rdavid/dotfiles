@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # vi: et lbr sw=2 ts=2 tw=79 wrap
-# SPDX-FileCopyrightText: 2017-2026 David Rabkin
+# SPDX-FileCopyrightText: 2017-2027 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
 # Symlinks selected dotfiles from ~/dotfiles into the home directory and
@@ -158,8 +158,16 @@ module MacOS
       if command -v brew >/dev/null 2>&1; then
         echo 'Homebrew already installed.'
       else
-        link='https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh'
-        /bin/bash -c "$(curl --fail --location --show-error --silent $link)"
+        srv=https://raw.githubusercontent.com/Homebrew/install/HEAD
+        link=$srv/install.sh
+        /bin/bash -c "$(
+          curl \
+            --fail \
+            --location \
+            --show-error \
+            --silent \
+            $link
+        )"
         export PATH=/opt/homebrew/bin:"$PATH"
       fi
       brew update
@@ -246,7 +254,7 @@ module OpenBSD
 
   def self.prec(mod)
     mod.prec << %(
-      ln -sf ~/.xinitrc ~/.xsession
+      ln -fs ~/.xinitrc ~/.xsession
       doas rcctl enable xenodm
       cd ~ && git clone https://github.com/tghelew/i3blocks
       cd i3blocks && doas pkg_add gmake
@@ -406,8 +414,10 @@ module RedHat
         sudo dnf config-manager --set-enabled google-chrome
       fi
       if ! dnf repolist enabled | grep sublime-text >/dev/null; then
-        sudo rpm --import --verbose https://download.sublimetext.com/sublimehq-rpm-pub.gpg
-        sudo dnf config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
+        srv=https://download.sublimetext.com
+        sudo rpm --import --verbose $srv/sublimehq-rpm-pub.gpg
+        sudo dnf config-manager \
+          --add-repo $srv/rpm/stable/x86_64/sublime-text.repo
       fi
     )
   end
@@ -518,8 +528,11 @@ class Installer
   # the default shell to zsh unless it already is. Clones repositories from
   # GitHub. Installs Python packages, where rdiff_backup depends on wheel and
   # speedtest-cli depends on matplotlib, then updates all of them. Installs
-  # and updates Ruby and NodeJS packages.
-  def do # rubocop:disable Metrics/PerceivedComplexity, Metrics/CyclomaticComplexity, Metrics/AbcSize, Metrics/MethodLength
+  # and updates Ruby and NodeJS packages. Exceeds the size and complexity
+  # limits:
+  #  rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+  #  rubocop:disable Metrics/MethodLength, Metrics/PerceivedComplexity
+  def do
     @os.pkgs.sort!.reject!(&:empty?)
     puts("Hello #{@os.type}: #{@os.pkgs}: #{@os.dotf}: #{@os.conf}.")
 
@@ -641,6 +654,8 @@ class Installer
     puts('Unable to update NodeJS.') if $CHILD_STATUS.exitstatus.positive?
     puts('Bye-bye.')
   end
+  #  rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
+  #  rubocop:enable Metrics/MethodLength, Metrics/PerceivedComplexity
 end
 
 Installer.new.do
