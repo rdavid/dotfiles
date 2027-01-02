@@ -63,10 +63,9 @@ class OS
       atop bat base64 bfs boxes cairo checkmake cmake cmatrix cmus cowsay
       cppcheck curl ctags dos2unix eza f3 fdupes ffmpeg figlet fortune fzf gawk
       git-delta gnupg goredo hadolint handbrake htop imagemagick jq lazydocker
-      lazygit librsync-dev lynx mkvtoolnix mosh most ncdu neofetch nnn node npm
-      pinentry python3 python-is-python3 qrencode ripgrep ruby-dev shellcheck
-      shfmt syncthing thefuck tmux tree vifm vim vivid wget zsh
-      zsh-syntax-highlighting yamllint yq
+      lazygit lynx mkvtoolnix mosh most ncdu nnn node npm pinentry python3
+      qrencode ripgrep shellcheck shfmt syncthing thefuck tmux tree vifm vim
+      vivid wget zsh zsh-syntax-highlighting yamllint yq
     ]
 
     @dotf = %w[
@@ -135,13 +134,11 @@ module MacOS
   def self.pkgs(mod)
     (
       mod.pkgs << %w[
-        aerial appcleaner claude-code coreutils disk-inventory-x dropbox docker
-        feh firefox gpg-suite hadolint ilya-birman-typography-layout iterm2
-        google-chrome keepassxc keepingyouawake launchbar librsync linearmouse
-        lolcat meetingbar microsoft-remote-desktop mpv nmap nvalt plex plexamp
-        podman poppler pygments spectacle spotify sublime-text telegram tmuxp
-        typos-cli vanilla virtualbox visual-studio-code watch whatsapp
-        wifi-explorer xquartz
+        claude-code coreutils dropbox feh firefox gpg-suite hadolint
+        ilya-birman-typography-layout iterm2 google-chrome keepassxc
+        keepingyouawake launchbar librsync linearmouse lolcat nmap nvalt plex
+        plexamp podman poppler pygments spotify sublime-text telegram tmuxp
+        typos-cli vanilla virtualbox visual-studio-code watch whatsapp xquartz
       ]
     ).flatten!
      .map! { |i| DIC[i.to_sym].nil? ? i : DIC[i.to_sym] }
@@ -375,9 +372,7 @@ module RedHat
     mosh: '',
     most: '',
     ncdu: '',
-    neofetch: '',
     nnn: '',
-    'python-is-python3': '',
     shellcheck: '',
     syncthing: '',
     'visual-studio-code': 'code',
